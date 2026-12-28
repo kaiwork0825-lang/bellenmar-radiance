@@ -1,0 +1,14 @@
+# 벨런마르 · 아이기스 Radiance
+
+[웹에서 플레이](https://kaiwork0825-lang.github.io/bellenmar-radiance/)
+
+키보드와 마우스를 사용하는 PC 브라우저용 3D 전투 데모입니다. 하드웨어 가속이 켜진 최신 Chrome 또는 Edge를 권장합니다.
+
+1. 방향키로 성전사를 고르고 **Enter**로 시작하세요.
+2. **WASD**로 움직이고 **Space**로 회피하세요. **E**로 종과 포탈을 사용합니다.
+3. **H**로 조작법을 확인하세요. **Shift + 1**과 **Shift + 2**로 적 주변에서 진화 스킬을 사용합니다.
+4. **J**로 수도원, **K**로 성 안뜰에서 다시 시작할 수 있습니다. **B**를 누르면 현재 스테이지의 보스전으로 이동합니다.
+
+마지막으로 선택한 성전사 외형만 이 브라우저에 기억합니다. 새로고침하면 진행 중인 전투가 초기화됩니다.
+
+[Godot](licenses/Godot.txt) · [Rust](licenses/Rust-COPYRIGHT.txt) · [표면 재질](licenses/Textures.txt) · [Noto Sans KR](licenses/NotoSansKR.txt) · [Noto Serif KR](licenses/NotoSerifKR.txt)
