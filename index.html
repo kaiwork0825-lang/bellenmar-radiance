@@ -39,11 +39,11 @@ button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:
 <button hidden type="button" onclick="location.reload()">다시 시도</button>
 </section></div>
 <noscript>플레이하려면 JavaScript를 켜세요.</noscript>
-<script src="index.js"></script>
+<script src="index.js?v=0099af6b215b7c"></script>
 <script src="kernel.js"></script>
 <script>
 'use strict';
-const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 72341408, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-854233d929435c16.bin", 0, 16777216, 16358266], ["chapel-a201c5b269a1d578.bin", 16777216, 16777216, 16607795], ["chapel-6399e03ea315b593.bin", 33554432, 16777216, 16268280], ["chapel-9b04aad261fb8855.bin", 50331648, 16777216, 16582040], ["chapel-1462363fb659c819.bin", 67108864, 5232544, 4968868]];
+const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 76615120, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-eff652940685c44b.bin", 0, 16777216, 16056009], ["chapel-c63864fa5adb0b63.bin", 16777216, 16777216, 16463788], ["chapel-920dd85321eaa505.bin", 33554432, 16777216, 16256292], ["chapel-5904f0c51940ebd4.bin", 50331648, 16777216, 16576475], ["chapel-8d06d4b00335ffc2.bin", 67108864, 9506256, 9239003]];
 const canvas=document.getElementById('canvas'), gate=document.getElementById('gate');
 const statusText=document.getElementById('status'), beam=document.getElementById('light');
 const hint=document.getElementById('hint');
@@ -73,11 +73,11 @@ async function run(){
  const missing=Engine.getMissingFeatures({threads:false});
  if(missing.length||!window.DecompressionStream)throw {hint:'WebGL 2를 지원하는 최신 Chrome 또는 Edge에서 열어 주세요.'};
  const total=parts.reduce((t,p)=>t+p[3],cfg.fileSizes['index.wasm']);
- let loaded=0,wasm=0;
+ let loaded=0,wasm=0,graphics=0,packed=false;
  function progress(){
-  const percent=Math.min(99,Math.floor((wasm+loaded)*100/total));
+  const percent=Math.min(99,Math.floor((packed?65:(wasm+loaded)*65/total)+graphics*34));
   beam.style.transform='scaleX('+percent/100+')';
-  statusText.textContent='성문을 여는 중　'+percent+'%';
+  statusText.textContent=(packed?'전투 효과를 준비하는 중　':'성문을 여는 중　')+percent+'%';
  }
  const pack=new Uint8Array(cfg.fileSizes['index.pck']);
  async function loadPart([name,offset,size,transfer]){
@@ -97,7 +97,9 @@ async function run(){
  async function worker(){while(remaining.length)await loadPart(remaining.shift())}
  cfg.onProgress=(current)=>{wasm=Math.min(current,cfg.fileSizes['index.wasm']);progress()};
  const engine=new Engine(cfg);
+ const warming=BellWarm.prepare(canvas,'warm.bin?v=9fe66534221fba',q=>{graphics=q;progress()});
  await Promise.all([window.EclipseWeb.ready,engine.init('index'),worker(),worker(),worker(),worker()]);
+ packed=true;progress();await warming;
  await engine.preloadFile(pack,'index.pck');
  statusText.textContent='성전사를 준비하는 중';beam.style.transform='scaleX(1)';beam.classList.add('busy');
  if(!saveSpace)hint.textContent='첫 실행 시 그래픽 준비에 수십 초가 걸릴 수 있습니다.';
