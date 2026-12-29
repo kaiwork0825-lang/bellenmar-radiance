@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b17">
-<title>벨런마르 · 아이기스 Radiance</title>
-<meta name="description" content="성전사를 선택해 성 안뜰과 수도원에서 싸우세요. 벨런마르 3D 전투 데모.">
+<title>벨런마르 · 아이기스 Nocturne</title>
+<meta name="description" content="성전사 또는 마법사를 선택해 성 안뜰과 수도원에서 싸우세요. 벨런마르 3D 전투 데모.">
 <link rel="icon" href="index.icon.png"><link rel="apple-touch-icon" href="index.apple-touch-icon.png">
 <style>
-@font-face{font-family:Abbey;src:url(title.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:Abbey;src:url(title.ttf?v=a4ff89fc954b42);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:#03060e;color:#fff1ce;font:16px system-ui,sans-serif;overflow:hidden}
 #canvas{position:absolute;inset:0;margin:auto;outline:none;width:min(100vw,177.77778vh);height:auto;aspect-ratio:16/9;touch-action:none}
@@ -32,7 +32,7 @@ button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:
 <body>
 <canvas id="canvas" width="1600" height="900" tabindex="0" aria-label="벨런마르 3D 전투"></canvas>
 <div id="gate"><section>
-<h1>벨런마르</h1><small>AEGIS · RADIANCE</small>
+<h1>벨런마르</h1><small>AEGIS · NOCTURNE</small>
 <div id="bar"><div id="light"></div></div>
 <p id="status" role="status">성문을 여는 중</p>
 <p id="hint">WASD 이동　·　Space 회피　·　H 조작법</p>
@@ -43,7 +43,7 @@ button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:
 <script src="kernel.js"></script>
 <script>
 'use strict';
-const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 76615120, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-eff652940685c44b.bin", 0, 16777216, 16056009], ["chapel-c63864fa5adb0b63.bin", 16777216, 16777216, 16463788], ["chapel-920dd85321eaa505.bin", 33554432, 16777216, 16256292], ["chapel-5904f0c51940ebd4.bin", 50331648, 16777216, 16576475], ["chapel-8d06d4b00335ffc2.bin", 67108864, 9506256, 9239003]];
+const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 95272200, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-97d06cefa062ca08.bin", 0, 16777216, 16085480], ["chapel-30ef3bc7e50383d0.bin", 16777216, 16777216, 16324307], ["chapel-b48d53f06c0e09fc.bin", 33554432, 16777216, 16248236], ["chapel-426d03e28f780439.bin", 50331648, 16777216, 16559377], ["chapel-6aedbb6f9c07015d.bin", 67108864, 16777216, 16666892], ["chapel-f35e9c3aceddbcd3.bin", 83886080, 11386120, 11022033]];
 const canvas=document.getElementById('canvas'), gate=document.getElementById('gate');
 const statusText=document.getElementById('status'), beam=document.getElementById('light');
 const hint=document.getElementById('hint');
@@ -97,11 +97,11 @@ async function run(){
  async function worker(){while(remaining.length)await loadPart(remaining.shift())}
  cfg.onProgress=(current)=>{wasm=Math.min(current,cfg.fileSizes['index.wasm']);progress()};
  const engine=new Engine(cfg);
- const warming=BellWarm.prepare(canvas,'warm.bin?v=9fe66534221fba',q=>{graphics=q;progress()});
+ const warming=BellWarm.prepare(canvas,'warm.bin?v=63a37ce14f844b',q=>{graphics=q;progress()});
  await Promise.all([window.EclipseWeb.ready,engine.init('index'),worker(),worker(),worker(),worker()]);
  packed=true;progress();await warming;
  await engine.preloadFile(pack,'index.pck');
- statusText.textContent='성전사를 준비하는 중';beam.style.transform='scaleX(1)';beam.classList.add('busy');
+ statusText.textContent='캐릭터를 준비하는 중';beam.style.transform='scaleX(1)';beam.classList.add('busy');
  if(!saveSpace)hint.textContent='첫 실행 시 그래픽 준비에 수십 초가 걸릴 수 있습니다.';
  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  await engine.start();
