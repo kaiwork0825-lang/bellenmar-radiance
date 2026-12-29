@@ -1,4 +1,4 @@
-# 벨런마르 · 아이기스 Nocturne
+# 벨런마르: 꺼지지 않는 성역 · Nocturne
 
 [웹에서 플레이](https://kaiwork0825-lang.github.io/bellenmar-radiance/)
 

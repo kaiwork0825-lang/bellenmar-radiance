@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b17">
-<title>벨런마르 · 아이기스 Nocturne</title>
-<meta name="description" content="성전사 또는 마법사를 선택해 성 안뜰과 수도원에서 싸우세요. 벨런마르 3D 전투 데모.">
+<title>벨런마르: 꺼지지 않는 성역 · Nocturne</title>
+<meta name="description" content="벨런마르: 꺼지지 않는 성역. 성전사 또는 마법사를 선택해 성 안뜰과 수도원에서 싸우세요.">
 <link rel="icon" href="index.icon.png"><link rel="apple-touch-icon" href="index.apple-touch-icon.png">
 <style>
 @font-face{font-family:Abbey;src:url(title.ttf?v=8f4415663afb40);font-weight:100 900;font-display:swap}
@@ -15,10 +15,14 @@ body{margin:0;background:#03060e;color:#fff1ce;font:16px system-ui,sans-serif;ov
 #gate{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#03060e;transition:opacity .38s ease;pointer-events:none}
 #wake{position:relative;width:min(100vw,177.77778vh);aspect-ratio:16/9;background:#070b16 url(chapel.png?v=b5b67909daae6f) center/100% 100% no-repeat;display:flex;align-items:center}
 #gate:before{content:"";position:absolute;inset:0;box-shadow:inset 0 0 12vw #020410a6;pointer-events:none}
-section{position:relative;width:38%;margin-left:9.25%;padding-top:3%;text-shadow:0 2px 13px #030416}
-h1{font:800 clamp(29px,min(7.75vw,13.8vh),164px)/1.18 Abbey,serif;letter-spacing:.018em;margin:0;color:#ffe3ac;background:linear-gradient(#d99145,#fffada 40%,#e8b560 76%,#fff0c1);background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 4px 3px #08060f)}
-small{display:block;letter-spacing:.48em;font:500 clamp(10px,min(1.46vw,2.6vh),30px) Georgia,serif;letter-spacing:.46em;color:#edce97;margin:.5em 0 3.1em}
-#bar{width:70%;margin:auto}
+/* Same 668 × 204 lettering at (118,275) as the 1600 × 900 Godot cover. */
+section{position:absolute;left:7.375%;top:30.55556%;width:41.75%;text-shadow:0 2px 13px #030416}
+h1{margin:0}
+h1 svg{display:block;width:100%;height:auto}
+small{display:flex;align-items:center;justify-content:center;gap:.85em;white-space:nowrap;font:550 max(10px,min(2vw,3.556vh))/2.05 Abbey,serif;letter-spacing:.25em;color:#f6d49b;padding-left:.25em}
+small:before,small:after{content:"";height:1px;width:15.5%;background:linear-gradient(90deg,#edbe746e,#fbd393)}
+small:after{transform:rotate(180deg)}
+#bar{width:62%;margin:10% auto 0}
 #bar{background:#c0915330;height:3px;position:relative;border-block:1px solid #ab864557;box-sizing:content-box}
 #bar:before,#bar:after{content:"";position:absolute;top:-2px;left:-3px;width:7px;height:7px;background:#ebc88f;transform:rotate(45deg)}
 #bar:after{left:auto;right:-3px}
@@ -28,14 +32,62 @@ small{display:block;letter-spacing:.48em;font:500 clamp(10px,min(1.46vw,2.6vh),3
 #status{margin:1.2em auto .7em;font-size:clamp(12px,1.8vh,16px);letter-spacing:.06em;color:#f1e9da;min-height:1.6em}
 #hint{font-size:clamp(11px,1.65vh,15px);color:#aec1d7;letter-spacing:.02em;margin:0;word-break:keep-all}
 button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:1px solid #b88b52;cursor:pointer;pointer-events:auto;font:inherit}
-@media(max-height:520px){small{margin-bottom:1.1em}#status{margin:.8em auto .2em}}
-@media(max-aspect-ratio:1/1){#wake{height:100%;width:100%;aspect-ratio:auto;background:linear-gradient(transparent 37%,#070b16 62%),url(chapel.png?v=b5b67909daae6f) 85% top/auto 62% no-repeat,#070b16;align-items:flex-end}section{width:100%;margin:0;padding:0 5vw 8vh}h1{font-size:clamp(37px,12vw,80px)}small{margin-bottom:2em}}
+@media(max-height:520px){#bar{margin-top:6%}#status{margin:.8em auto .2em}}
+@media(max-aspect-ratio:1/1){#wake{height:100%;width:100%;aspect-ratio:auto;background:linear-gradient(transparent 37%,#070b16 62%),url(chapel.png?v=b5b67909daae6f) 85% top/auto 62% no-repeat,#070b16}section{left:50%;top:auto;transform:translateX(-50%);width:min(85vw,70vh);bottom:7vh}small{font-size:min(4vw,3.3vh)}#bar{margin-top:6%}}
 </style>
 </head>
 <body>
-<canvas id="canvas" width="1600" height="900" tabindex="0" aria-label="벨런마르 3D 전투"></canvas>
+<canvas id="canvas" width="1600" height="900" tabindex="0" aria-label="벨런마르: 꺼지지 않는 성역"></canvas>
 <div id="gate"><div id="wake"><section>
-<h1>벨런마르</h1><small>BELLENMAR</small>
+<h1 aria-label="벨런마르: 꺼지지 않는 성역"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1336" height="408" viewBox="0 0 668 204">
+  <defs>
+    <linearGradient id="enamel" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="188">
+      <stop offset="0" stop-color="#ffdc98"/>
+      <stop offset=".19" stop-color="#fff7df"/>
+      <stop offset=".4" stop-color="#fffbed"/>
+      <stop offset=".59" stop-color="#f3daaa"/>
+      <stop offset=".74" stop-color="#d5a25c"/>
+      <stop offset=".92" stop-color="#ffe2a3"/>
+      <stop offset="1" stop-color="#fff2cc"/>
+    </linearGradient>
+    <linearGradient id="chamfer" gradientUnits="userSpaceOnUse" x1="24" y1="22" x2="124" y2="205">
+      <stop stop-color="#ffedbb"/>
+      <stop offset=".3" stop-color="#a16a36"/>
+      <stop offset=".55" stop-color="#ffdf96"/>
+      <stop offset=".8" stop-color="#925226"/>
+      <stop offset="1" stop-color="#f3c886"/>
+    </linearGradient>
+    <!-- The rising edge of the first stroke and the descending cut on the
+         last mirror each other. All four syllables share one gilded face. -->
+    <path id="letters" fill-rule="evenodd" d="
+      M9 14 Q28 29 48 32 L42 39 V60 L73 57 V43 Q73 35 64 30 L80 29 L96 36 L90 43 V85 L96 90 L80 98 L74 93 L42 96 L36 102 L24 92 Q27 91 26 79 L24 46 Q23 33 9 14 Z
+      M42 69 V87 L73 84 V66 Z
+      M99 20 Q113 17 130 24 L126 31 V86 L119 98 L110 90 V63 L100 65 L96 56 L110 54 V36 Q110 26 99 20 Z
+      M123 10 Q148 11 160 19 L155 26 L154 86 L145 98 L138 87 L138 29 Q138 18 123 10 Z
+      M37 112 Q63 116 131 110 L142 108 L159 116 L153 120 V134 L159 139 L147 145 L137 142 L69 146 V162 Q94 161 152 157 L167 150 L180 166 Q89 169 46 190 L52 174 V148 L43 139 L135 133 V119 L53 125 Z
+
+      M179 36 Q203 42 244 36 L253 30 L270 42 L263 48 V64 L267 69 L258 77 L250 76 L207 79 V102 Q230 104 280 92 Q254 111 208 114 L198 120 L186 109 L190 102 V81 L180 72 L245 66 V47 L191 51 Z
+      M274 18 Q294 17 316 26 L310 35 V122 L302 140 L292 127 V79 L279 83 L274 70 L292 67 V39 Q292 27 274 18 Z
+      M196 127 Q212 126 235 134 L229 142 V155 Q252 156 304 150 L318 142 L331 159 Q277 160 226 170 L218 177 L206 167 L210 157 V143 Q210 135 196 127 Z
+
+      M330 39 Q347 43 359 50 L397 46 L410 39 L428 51 L421 60 L420 126 L427 132 L411 143 L400 135 L364 139 L356 148 L341 137 L345 127 L343 64 Q342 49 330 39 Z
+      M362 61 L364 129 L401 124 L402 57 Z
+      M423 15 Q453 17 472 28 L465 37 L465 83 Q476 82 484 73 L498 86 L487 95 L465 93 L464 155 Q463 173 451 189 L443 164 L445 42 Q445 27 423 15 Z
+
+      M501 33 Q540 42 594 33 L608 25 L630 39 L621 48 L621 70 L627 76 L614 85 L603 80 L541 84 L540 115 Q571 117 602 110 L618 101 L633 119 Q571 120 535 129 L524 136 L513 122 L519 113 V88 L506 76 L601 69 L602 45 L517 50 Z
+      M483 143 Q509 152 581 145 Q631 140 660 121 Q642 148 616 155 Q588 162 513 163 L502 171 Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <use xlink:href="#letters" transform="translate(0 5)" fill="#110d15" stroke="#050713" stroke-width="7"/>
+    <use xlink:href="#letters" transform="translate(0 3)" fill="#6e3c1e" stroke="#744320" stroke-width="3"/>
+    <use xlink:href="#letters" fill="url(#enamel)" stroke="url(#chamfer)" stroke-width="2.8"/>
+    <use xlink:href="#letters" fill="url(#enamel)" stroke="#fff6ce" stroke-width=".65"/>
+  </g>
+  <path fill="#985121" opacity=".48" d="M9 14 Q28 29 48 32 L42 39 Z M123 10 Q148 11 160 19 L155 26 Z M274 18 Q294 17 316 26 L310 35 Z M423 15 Q453 17 472 28 L465 37 Z M451 189 L454 158 L464 136 L464 155 Q463 173 451 189 Z M46 190 L65 171 Q93 163 180 166 Q89 169 46 190 Z M660 121 Q642 148 616 155 Q588 162 513 163 Q626 156 660 121 Z"/>
+  <path fill="#fffce2" opacity=".72" d="M24 46 L27 79 L24 96 L29 80 Z M138 30 L138 87 L141 79 Z M292 43 V127 L295 116 Z M345 69 V127 L341 137 L348 128 Z M445 44 L443 164 L447 145 Z M519 89 V113 L513 122 L522 114 Z M502 171 L513 163 Q628 162 660 121 Q624 157 511 161 Z"/>
+  <path fill="#ffedc1" d="M382 72 Q385 90 396 93 Q385 95 382 114 Q379 95 369 93 Q379 90 382 72 Z"/>
+  <path fill="#975424" d="M382 83 L385 93 L382 102 L379 93 Z"/>
+</svg><small>꺼지지 않는 성역</small></h1>
 <div id="bar"><div id="light"></div></div>
 <p id="status" role="status">성문을 여는 중</p>
 <p id="hint">WASD 이동　·　Space 회피　·　H 조작법</p>
@@ -46,7 +98,7 @@ button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:
 <script src="kernel.js"></script>
 <script>
 'use strict';
-const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 99819904, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-01ab09755cfe290e.bin", 0, 16777216, 16089621], ["chapel-bd601f38e77cd211.bin", 16777216, 16777216, 16304425], ["chapel-abe55e3a3c72505d.bin", 33554432, 16777216, 16245944], ["chapel-99ccc9344a633dbb.bin", 50331648, 16777216, 16561492], ["chapel-7ae81c8c8a724598.bin", 67108864, 16777216, 16631441], ["chapel-3130440cd936ca8a.bin", 83886080, 15933824, 15544911]];
+const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 99974656, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-ec43aa8e2a786d8e.bin", 0, 16777216, 16089621], ["chapel-bd601f38e77cd211.bin", 16777216, 16777216, 16304425], ["chapel-e07cd52670e70061.bin", 33554432, 16777216, 16246635], ["chapel-54c389b7625f01a9.bin", 50331648, 16777216, 16562753], ["chapel-df1e181fcce9b359.bin", 67108864, 16777216, 16630984], ["chapel-1c9e5d3e08221f80.bin", 83886080, 16088576, 15698185]];
 const canvas=document.getElementById('canvas'), gate=document.getElementById('gate');
 const statusText=document.getElementById('status'), beam=document.getElementById('light');
 const hint=document.getElementById('hint');
