@@ -62,7 +62,7 @@ button{background:#151e31;color:#fbdfac;padding:.55em 2em;margin-top:1em;border:
 <script src="kernel.js"></script>
 <script>
 'use strict';
-const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 209131672, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-1378d00470c46b48.bin", 0, 16777216, 16087229], ["chapel-460752cd7db47111.bin", 16777216, 16777216, 16094009], ["chapel-c01ffc7c4cfa8ae9.bin", 33554432, 16777216, 16281277], ["chapel-cb6a05542948a4b2.bin", 50331648, 16777216, 16562638], ["chapel-48e449b114f468a9.bin", 67108864, 16777216, 16564403], ["chapel-db329051ead2a1d7.bin", 83886080, 16777216, 16084892], ["chapel-1b586c07f0c4589b.bin", 100663296, 16777216, 16597806], ["chapel-3239a7b731ada1da.bin", 117440512, 16777216, 15856499], ["chapel-3b2ad3ded18248e9.bin", 134217728, 16777216, 15966420], ["chapel-8a7d53bb6549c598.bin", 150994944, 16777216, 15008536], ["chapel-c8283f191bae8e21.bin", 167772160, 16777216, 15973759], ["chapel-089c3deae5963282.bin", 184549376, 16777216, 15991739], ["chapel-6679c27ceb6a9cc4.bin", 201326592, 7805080, 7082287]];
+const cfg={"args": ["--main-pack", "index.pck"], "canvasResizePolicy": 0, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "index", "experimentalVK": false, "fileSizes": {"index.pck": 209154056, "index.wasm": 39514754}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4}, parts=[["chapel-aeae4fa727463ac5.bin", 0, 16777216, 16087228], ["chapel-460752cd7db47111.bin", 16777216, 16777216, 16094009], ["chapel-c01ffc7c4cfa8ae9.bin", 33554432, 16777216, 16281277], ["chapel-cb6a05542948a4b2.bin", 50331648, 16777216, 16562638], ["chapel-48e449b114f468a9.bin", 67108864, 16777216, 16564403], ["chapel-db329051ead2a1d7.bin", 83886080, 16777216, 16084892], ["chapel-1b586c07f0c4589b.bin", 100663296, 16777216, 16597806], ["chapel-3239a7b731ada1da.bin", 117440512, 16777216, 15856499], ["chapel-3b2ad3ded18248e9.bin", 134217728, 16777216, 15966420], ["chapel-8a7d53bb6549c598.bin", 150994944, 16777216, 15008536], ["chapel-c8283f191bae8e21.bin", 167772160, 16777216, 15973759], ["chapel-089c3deae5963282.bin", 184549376, 16777216, 15991739], ["chapel-ea3eff579b5dbd23.bin", 201326592, 7827464, 7094801]];
 const canvas=document.getElementById('canvas'), gate=document.getElementById('gate');
 const statusText=document.getElementById('status'), beam=document.getElementById('light');
 const hint=document.getElementById('hint');
@@ -116,7 +116,7 @@ async function run(){
  async function worker(){while(remaining.length)await loadPart(remaining.shift())}
  cfg.onProgress=(current)=>{wasm=Math.min(current,cfg.fileSizes['index.wasm']);progress()};
  const engine=new Engine(cfg);
- const warming=BellWarm.prepare(canvas,'warm.bin?v=37a8de4c400c35',q=>{graphics=q;progress()});
+ const warming=BellWarm.prepare(canvas,'warm.bin?v=e9de1c794e6d3f',q=>{graphics=q;progress()});
  await Promise.all([window.EclipseWeb.ready,engine.init('index'),worker(),worker(),worker(),worker()]);
  packed=true;progress();await warming;
  await engine.preloadFile(pack,'index.pck');
