@@ -876,7 +876,7 @@ const Engine = (function () {
 			 * @returns {Promise} A Promise that resolves once the file is loaded.
 			 */
 			preloadFile: function (file, path) {
-				return preloader.preload(file, path, this.config.fileSizes[file]);
+				return preloader.preload(file, path, typeof file==="string"?this.config.fileSizes[file]:file.byteLength);
 			},
 
 			/**
