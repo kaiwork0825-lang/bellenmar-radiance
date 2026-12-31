@@ -116,7 +116,7 @@ async function run(){
  async function worker(){while(remaining.length)await loadPart(remaining.shift())}
  cfg.onProgress=(current)=>{wasm=Math.min(current,cfg.fileSizes['index.wasm']);progress()};
  const engine=new Engine(cfg);
- const warming=BellWarm.prepare(canvas,'warm.bin?v=95db35e33b98a2',q=>{graphics=q;progress()});
+ const warming=BellWarm.prepare(canvas,'warm.bin?v=37a8de4c400c35',q=>{graphics=q;progress()});
  await Promise.all([window.EclipseWeb.ready,engine.init('index'),worker(),worker(),worker(),worker()]);
  packed=true;progress();await warming;
  await engine.preloadFile(pack,'index.pck');
